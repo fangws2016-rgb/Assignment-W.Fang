@@ -9,8 +9,11 @@ public class AlgorithmsWithLoops
      */
     public static int addOdds(int n)
     {
-        // TODO
-        return 0;
+        int total = 0;
+        for (int i =1; i<=n; i+=2){
+            total+=i;
+        }
+        return total;
     }
 
     /**
@@ -22,8 +25,15 @@ public class AlgorithmsWithLoops
      */
     public static String printSumUpTo(int n)
     {
-        // TODO
-        return "";
+        int answer = 0;
+        String bob = "";
+        for (int i = 1; i<n; i++){
+            bob+= i+" + ";
+            answer+=i;
+        }
+        answer+=n;
+        bob += n+" = " +answer;
+        return bob;
     }
 
     /**
@@ -38,8 +48,15 @@ public class AlgorithmsWithLoops
      */
     public static boolean isPerfectSquare(int n)
     {
-        // TODO
-        return false;
+        boolean answer = false;
+        for (int i =1; i<n; i++) {
+            int input = 2*i-1;
+            int xSquared = AlgorithmsWithLoops.addOdds(input);
+            if (xSquared==n){
+                return answer = true;
+            }
+        }
+        return answer;
     }
 
     // =====================================================================
@@ -57,8 +74,18 @@ public class AlgorithmsWithLoops
      */
     public static boolean isPerfect(int number)
     {
-        // TODO
-        return false;
+        int checker = 0;
+        for (int i = 1; i<number; i++){
+            if (number%i == 0){
+                checker+=i;
+            }
+        }
+        if (checker == number){
+            return true;
+        }
+        else{
+            return false;
+        }
     }
 
     /**
@@ -71,8 +98,15 @@ public class AlgorithmsWithLoops
      */
     public static int fibonacci(int n)
     {
-        // TODO
-        return 0;
+        int secondLast = 0;
+        int tempoarySecondLast = 0;
+        int firstLast=1;
+        for (int i = 2; i<=n; i++){
+            tempoarySecondLast = secondLast;
+            secondLast = firstLast;
+            firstLast=tempoarySecondLast+firstLast;
+        }
+        return firstLast;
     }
 
     // ---------- Lab U4.9 extra credit - 10 points each ----------
@@ -86,8 +120,16 @@ public class AlgorithmsWithLoops
      */
     public static double heronSqrt(double n)
     {
-        // TODO
-        return 0.0;
+        double guess = 0.1;
+        for (int i =1; i>0; i++){
+            if (Math.abs(guess *guess - n)>0.000001){
+                guess = (guess+n/guess)/2;
+            }
+            else{
+                break;
+            }
+        }
+        return guess;
     }
 
     /**
@@ -101,8 +143,21 @@ public class AlgorithmsWithLoops
      */
     public static double expSeries(double x)
     {
-        // TODO
-        return 0.0;
+        double nextTerm =1;
+        double total = 1.0;
+        for (int i = 1; nextTerm>0.000001; i++){
+            double xComponent = 1.0;
+            double iFactorial = 1.0;
+            for (int k = 1; k<=i; k++){
+                xComponent = xComponent * x;
+            }
+            for (int j = 1; j<=i; j++){
+                iFactorial = iFactorial*j;
+            }
+            nextTerm = xComponent*x/iFactorial*(i+1);
+            total +=xComponent/iFactorial;
+        }
+        return total;
     }
 
     /**
@@ -115,8 +170,15 @@ public class AlgorithmsWithLoops
      */
     public static double estimatePi(int points)
     {
-        // TODO
-        return 0.0;
+        int counter = 0;
+        for (int i = 1; i<=points; i++){
+            double x = Math.random();
+            double y = Math.random();
+            if ((x*x + y*y)<=1){
+                counter++;
+            }
+        }
+        return (double) counter/points * 4;
     }
 
     public static void main(String[] args)
